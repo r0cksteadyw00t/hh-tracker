@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Private page</title><style>body{font:18px system-ui;margin:15vh auto;max-width:30em;padding:0 20px;color-scheme:light dark}</style></head><body><p id="m">Opening...</p><script>
+(async()=>{const [w,k]=location.hash.slice(1).split('.');const say=t=>document.getElementById('m').textContent=t;
+if(!k||!['a','b'].includes(w))return say('This page is private. Open it with the full link you were sent.');
+try{const r=await fetch(w+'.bin',{cache:'no-cache'});if(!r.ok)throw 0;const b=await r.arrayBuffer(),u=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('raw',u,'AES-GCM',false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)));document.open();document.write(t);document.close()}
+catch(e){say('This link did not open the page. Check that the whole link was copied, or try again.')}})();
+addEventListener('hashchange',()=>location.reload())
+</script></body></html>
